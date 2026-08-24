@@ -1,0 +1,11 @@
+location,season,soil_type,ph,moisture,nitrogen,phosphorus,potassium,organic_matter,source,collected_on
+Pune,Kharif,Clay Loam,6.4,68,54,36,42,2.8,demo_csv,2025-06-10
+Pune,Rabi,Sandy Loam,6.8,49,48,29,35,2.4,demo_csv,2025-11-05
+Nashik,Kharif,Loam,6.3,58,51,34,39,2.6,demo_csv,2025-06-12
+Nashik,Rabi,Clay Loam,6.7,44,46,27,31,2.3,demo_csv,2025-11-08
+Bengaluru,Kharif,Red Loam,6.2,52,37,32,29,2.9,demo_csv,2025-06-14
+Bengaluru,Summer,Sandy Loam,6.5,41,45,28,33,2.1,demo_csv,2025-03-18
+Ludhiana,Rabi,Silt Loam,7.1,39,59,35,37,2.7,demo_csv,2025-11-02
+Ludhiana,Kharif,Clay,6.7,72,63,38,41,3.0,demo_csv,2025-06-16
+Coimbatore,Summer,Black Soil,7.4,36,43,26,48,2.5,demo_csv,2025-03-22
+Warangal,Kharif,Black Soil,6.9,64,47,31,44,2.6,demo_csv,2025-06-20

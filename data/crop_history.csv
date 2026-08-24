@@ -1,0 +1,19 @@
+location,season,year,crop_name,area_acres,yield_tons,soil_ph,rainfall_mm,avg_temperature_c,humidity,notes
+Pune,Kharif,2024,Rice,3.0,10.4,6.3,840,27.8,81,Stable monsoon support
+Pune,Rabi,2024,Wheat,4.0,9.1,6.8,115,20.4,56,Good grain filling
+Pune,Kharif,2025,Maize,3.6,10.8,6.5,620,27.1,75,Moderate rainfall year
+Nashik,Kharif,2024,Maize,5.0,13.2,6.2,690,25.9,74,Strong vegetative growth
+Nashik,Rabi,2024,Wheat,3.4,8.2,6.7,102,19.3,53,Healthy winter crop
+Nashik,Kharif,2025,Millet,4.2,6.8,6.4,420,28.3,67,Low-input field block
+Bengaluru,Kharif,2024,Groundnut,4.0,6.4,6.1,580,25.1,70,Consistent pod formation
+Bengaluru,Summer,2024,Maize,4.5,11.9,6.5,180,29.1,60,Irrigation-supported cycle
+Bengaluru,Kharif,2025,Maize,4.1,11.1,6.3,510,26.0,68,Good stand establishment
+Ludhiana,Rabi,2024,Wheat,6.0,16.4,7.0,92,18.5,50,High productivity block
+Ludhiana,Kharif,2024,Rice,5.5,18.6,6.6,640,29.0,79,Canal irrigation support
+Ludhiana,Rabi,2025,Wheat,5.8,16.0,7.1,84,17.9,48,Strong tillering season
+Coimbatore,Summer,2024,Cotton,4.0,8.8,7.3,140,31.0,57,Dry climate suited cotton
+Coimbatore,Kharif,2024,Maize,4.2,11.3,6.7,430,28.0,69,Moderate rainfall response
+Coimbatore,Summer,2025,Groundnut,3.8,6.0,7.2,120,30.8,55,Managed irrigation carefully
+Warangal,Kharif,2024,Cotton,5.0,11.1,6.8,780,29.2,78,High rainfall but good drainage
+Warangal,Rabi,2024,Maize,4.0,10.5,6.5,95,23.1,56,Short winter cycle
+Warangal,Kharif,2025,Rice,4.6,15.1,6.6,860,28.8,82,Favorable monsoon conditions

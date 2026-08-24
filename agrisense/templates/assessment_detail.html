@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Assessment {{ assessment.id }}{% endblock %}
+
+{% block content %}
+<section class="section-heading">
+    <p class="eyebrow">Assessment #{{ assessment.id }}</p>
+    <h1>{{ assessment.farmer_name }} - {{ assessment.location }} / {{ assessment.season }}</h1>
+    <p>{{ weather_summary.summary }}</p>
+</section>
+
+<section class="metric-grid">
+    <article class="metric-card card">
+        <span class="metric-label">Recommended Crop</span>
+        <strong>{{ assessment.crop_recommendation.recommended_crop }}</strong>
+    </article>
+    <article class="metric-card card">
+        <span class="metric-label">Confidence</span>
+        <strong>{{ assessment.crop_recommendation.confidence_score }}%</strong>
+    </article>
+    <article class="metric-card card">
+        <span class="metric-label">Predicted Yield</span>
+        <strong>{{ assessment.yield_prediction.predicted_yield_tons }} tons</strong>
+    </article>
+    <article class="metric-card card">
+        <span class="metric-label">Pest Risk</span>
+        <strong>{{ assessment.pest_risk.risk_level }}</strong>
+    </article>
+</section>
+
+<section class="detail-grid">
+    <article class="card">
+        <h2>Crop Suitability Analysis</h2>
+        <p>{{ assessment.crop_recommendation.rationale }}</p>
+        <p><strong>Alternatives:</strong> {{ assessment.crop_recommendation.alternative_crops|default:"Not required" }}</p>
+    </article>
+
+    <article class="card">
+        <h2>Fertilizer Plan</h2>
+        <p><strong>Type:</strong> {{ assessment.fertilizer_plan.fertilizer_type }}</p>
+        <p><strong>Quantity:</strong> {{ assessment.fertilizer_plan.quantity_kg_per_acre }} kg/acre</p>
+        <p><strong>Schedule:</strong> {{ assessment.fertilizer_plan.application_schedule }}</p>
+        <p>{{ assessment.fertilizer_plan.notes }}</p>
+    </article>
+
+    <article class="card">
+        <h2>Pest Risk Assessment</h2>
+        <p><strong>Risk Level:</strong> {{ assessment.pest_risk.risk_level }} ({{ assessment.pest_risk.probability }}%)</p>
+        <p><strong>High-Risk Window:</strong> {{ assessment.pest_risk.high_risk_window }}</p>
+        <p>{{ assessment.pest_risk.recommendations }}</p>
+    </article>
+
+    <article class="card">
+        <h2>Yield Prediction</h2>
+        <p><strong>Estimate:</strong> {{ assessment.yield_prediction.predicted_yield_tons }} tons</p>
+        <p><strong>Model:</strong> {{ assessment.yield_prediction.model_name }} ({{ assessment.yield_prediction.model_version }})</p>
+        <p>{{ assessment.yield_prediction.explanation }}</p>
+    </article>
+
+    <article class="card">
+        <h2>Harvest Planning</h2>
+        <p><strong>Window:</strong> {{ assessment.harvest_plan.recommended_start_date }} to {{ assessment.harvest_plan.recommended_end_date }}</p>
+        <p>{{ assessment.harvest_plan.notes }}</p>
+    </article>
+
+    <article class="card">
+        <h2>Report Snapshot</h2>
+        <p>{{ assessment.report_snapshot.summary }}</p>
+    </article>
+</section>
+{% endblock %}

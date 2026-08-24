@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}AGRISENSE Dashboard{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">AI Crop Planning and Yield Prediction</p>
+        <h1>Plan crops with better data, clearer risk signals, and faster field decisions.</h1>
+        <p class="hero-copy">
+            AGRISENSE combines soil conditions, seasonal weather patterns, crop history, and
+            lightweight intelligence modules to recommend crops, fertilizer plans, pest alerts,
+            yield estimates, and harvest windows.
+        </p>
+        <div class="action-row">
+            <a class="button button-primary" href="{% url 'new_assessment' %}">Run New Assessment</a>
+            <a class="button button-secondary" href="{% url 'reports' %}">View Reports</a>
+        </div>
+    </div>
+    <div class="hero-panel card">
+        <h2>Workflow Snapshot</h2>
+        <ol class="workflow-list">
+            <li>Collect field and farmer inputs</li>
+            <li>Validate and preprocess soil and weather values</li>
+            <li>Analyze climate and crop suitability</li>
+            <li>Generate fertilizer, pest, yield, and harvest outputs</li>
+            <li>Store results for reporting and future comparison</li>
+        </ol>
+    </div>
+</section>
+
+<section class="metric-grid">
+    <article class="metric-card card">
+        <span class="metric-label">Soil Profiles</span>
+        <strong>{{ metrics.soil_profiles }}</strong>
+    </article>
+    <article class="metric-card card">
+        <span class="metric-label">Weather Records</span>
+        <strong>{{ metrics.weather_records }}</strong>
+    </article>
+    <article class="metric-card card">
+        <span class="metric-label">Crop History Rows</span>
+        <strong>{{ metrics.crop_history_records }}</strong>
+    </article>
+    <article class="metric-card card">
+        <span class="metric-label">Assessments</span>
+        <strong>{{ metrics.assessments }}</strong>
+    </article>
+</section>
+
+<section class="content-grid">
+    <article class="card">
+        <h2>Core Modules</h2>
+        <div class="tag-grid">
+            <span>Weather Trend Analysis</span>
+            <span>Crop Suitability</span>
+            <span>Fertilizer Planning</span>
+            <span>Pest Risk Assessment</span>
+            <span>Yield Prediction</span>
+            <span>Harvest Planning</span>
+        </div>
+    </article>
+
+    <article class="card">
+        <h2>Recent Assessments</h2>
+        {% if recent_assessments %}
+            <ul class="recent-list">
+                {% for assessment in recent_assessments %}
+                    <li>
+                        <a href="{% url 'assessment_detail' assessment.id %}">
+                            {{ assessment.farmer_name }} - {{ assessment.location }} / {{ assessment.season }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No assessments yet. Seed demo data or create your first analysis.</p>
+        {% endif %}
+    </article>
+</section>
+{% endblock %}

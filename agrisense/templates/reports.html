@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}AGRISENSE Reports{% endblock %}
+
+{% block content %}
+<section class="section-heading">
+    <p class="eyebrow">Phase 10</p>
+    <h1>Performance Analysis and Reports</h1>
+    <p>Review the seeded crop performance history and compare yield patterns across years and crop types.</p>
+</section>
+
+<section class="metric-grid">
+    <article class="metric-card card">
+        <span class="metric-label">Historical Crop Rows</span>
+        <strong>{{ metrics.crop_history_records }}</strong>
+    </article>
+    <article class="metric-card card">
+        <span class="metric-label">Weather Trend Rows</span>
+        <strong>{{ metrics.weather_records }}</strong>
+    </article>
+    <article class="metric-card card">
+        <span class="metric-label">Field Assessments</span>
+        <strong>{{ metrics.assessments }}</strong>
+    </article>
+    <article class="metric-card card">
+        <span class="metric-label">Soil Profiles</span>
+        <strong>{{ metrics.soil_profiles }}</strong>
+    </article>
+</section>
+
+<section class="content-grid">
+    <article class="card">
+        <h2>Year-wise Crop Performance</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Year</th>
+                    <th>Average Yield (tons)</th>
+                    <th>Total Area (acres)</th>
+                    <th>Records</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in report_data.yearly_performance %}
+                    <tr>
+                        <td>{{ row.year }}</td>
+                        <td>{{ row.avg_yield }}</td>
+                        <td>{{ row.total_area }}</td>
+                        <td>{{ row.record_count }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </article>
+
+    <article class="card">
+        <h2>Crop Yield Comparison</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Crop</th>
+                    <th>Average Yield (tons)</th>
+                    <th>Records</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in report_data.crop_comparison %}
+                    <tr>
+                        <td>{{ row.crop_name }}</td>
+                        <td>{{ row.avg_yield }}</td>
+                        <td>{{ row.record_count }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </article>
+</section>
+{% endblock %}

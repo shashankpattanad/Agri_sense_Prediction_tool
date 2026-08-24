@@ -1,0 +1,8 @@
+.venv/
+.tmp/
+instance/
+__pycache__/
+*.pyc
+tests_runtime/
+db.sqlite3
+model_store/
